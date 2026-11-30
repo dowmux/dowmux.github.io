@@ -1,89 +1,85 @@
-﻿REM GENRE "House"
-REM DATE 2026
+REM GENRE "House / Electronic"
+REM DATE 2026-11-27
 PERFORMER "Oliver Heldens"
-TITLE "Heldeep Radio 646"
-FILE "Oliver Heldens - Heldeep Radio 646.mp3" MP3
+TITLE "Heldeep Radio 647"
+FILE "Oliver Heldens - Heldeep Radio 647.mp3" MP3
   TRACK 01 AUDIO
-    PERFORMER "Oliver Heldens"
-    TITLE "Intro"
-    INDEX 01 00:00:00
+    TITLE "I Get Love"
+    PERFORMER "JØRD"
+    INDEX 01 00:39:00
   TRACK 02 AUDIO
-    PERFORMER "Jamie Jones & Emmanuel Jal"
-    TITLE "Shawang"
-    INDEX 01 01:09:00
+    TITLE "Get Some Lovin'"
+    PERFORMER "Alaia & Gallo"
+    INDEX 01 04:41:00
   TRACK 03 AUDIO
-    PERFORMER "ZHU & Kamjam"
-    TITLE "Party Goin'"
-    INDEX 01 05:25:00
+    TITLE "Love Dub Down"
+    PERFORMER "CamelPhat"
+    INDEX 01 06:11:00
   TRACK 04 AUDIO
-    PERFORMER "Hot Since 82"
-    TITLE "All That Matters (Crusy Remix)"
-    INDEX 01 09:43:00
+    TITLE "In My Dreams"
+    PERFORMER "Hayden James & Loods"
+    INDEX 01 08:03:00
   TRACK 05 AUDIO
-    PERFORMER "Karol G ft. Judeline & Rusowsky"
-    TITLE "BbY WOW (John Summit Remix)"
-    INDEX 01 12:15:00
+    TITLE "DON'T BELIEVE IT (Kasablanca Remix)"
+    PERFORMER "John Summit & Absolutely"
+    INDEX 01 09:48:00
   TRACK 06 AUDIO
-    PERFORMER "Chicago"
-    TITLE "Street Player (ESSED Remix)"
-    INDEX 01 15:57:00
+    TITLE "Greetings Earthlings"
+    PERFORMER "Rebūke"
+    INDEX 01 12:24:00
   TRACK 07 AUDIO
-    PERFORMER "Lock 'n Load"
-    TITLE "Blow Ya Mind (Beave & Tyge Remix)"
-    INDEX 01 19:09:00
+    TITLE "Dimma"
+    PERFORMER "Weska & Ekko"
+    INDEX 01 16:23:00
   TRACK 08 AUDIO
-    PERFORMER "Tommy Phillips"
-    TITLE "Pressure"
-    INDEX 01 21:07:00
+    TITLE "Be Free"
+    PERFORMER "BLOND:ISH & HAYLA"
+    INDEX 01 21:35:00
   TRACK 09 AUDIO
-    PERFORMER "Don Diablo & Wax Motif X Natural Born Chillers"
-    TITLE "Rock The Funky Beat"
-    INDEX 01 24:48:00
+    TITLE "Lost (In All The Lights)"
+    PERFORMER "Cassian"
+    INDEX 01 24:34:00
   TRACK 10 AUDIO
-    PERFORMER "Lost Frequencies & Gryffin & Michael Marcagi"
-    TITLE "Wait All Night"
-    INDEX 01 26:25:00
+    TITLE "Feel The Power"
+    PERFORMER "IDEMI"
+    INDEX 01 28:30:00
   TRACK 11 AUDIO
-    PERFORMER "Solardo"
-    TITLE "House Music Freak"
-    INDEX 01 27:53:00
+    TITLE "Way To Go (Kolter Tripped Out Mix)"
+    PERFORMER "Empire Of The Sun"
+    INDEX 01 32:17:00
   TRACK 12 AUDIO
-    PERFORMER "Volkoder"
-    TITLE "2026 Girls"
-    INDEX 01 30:06:00
+    TITLE "Beat The Street"
+    PERFORMER "Riordan & Caleb Laurenson"
+    INDEX 01 36:53:00
   TRACK 13 AUDIO
-    PERFORMER "Wade & Patrick Topping"
-    TITLE "Rule Number 1"
-    INDEX 01 32:19:00
+    TITLE "SHAKING"
+    PERFORMER "Bushbaby"
+    INDEX 01 38:20:00
   TRACK 14 AUDIO
-    PERFORMER "Gorgon City ft. CLOVES"
-    TITLE "Everything Started Changing"
-    INDEX 01 34:30:00
-  TRACK 15 AUDIO
-    PERFORMER "ABBA"
     TITLE "Lay All Your Love On Me (Oliver Heldens Remix)"
-    INDEX 01 38:22:00
+    PERFORMER "ABBA"
+    INDEX 01 40:45:00
+  TRACK 15 AUDIO
+    TITLE "Don't Laugh"
+    PERFORMER "Argy & Goom Gum & Josh Wink"
+    INDEX 01 44:32:00
   TRACK 16 AUDIO
-    PERFORMER "Matt Sassari & Blake Light"
-    TITLE "Grime"
-    INDEX 01 42:53:00
+    TITLE "Money Dance"
+    PERFORMER "CHASEWEST & Will Sass & Benni Ola ft. UNIIQU3"
+    INDEX 01 47:07:00
   TRACK 17 AUDIO
-    PERFORMER "DJ Seinfeld & Peter Xan"
-    TITLE "Modern Dystopia"
-    INDEX 01 44:33:00
+    TITLE "Gimme Dat"
+    PERFORMER "MORTEN"
+    INDEX 01 49:32:00
   TRACK 18 AUDIO
-    PERFORMER "CHRIS STASSY & Interplanetary Criminal"
-    TITLE "Dangerous"
-    INDEX 01 45:48:00
+    TITLE "About To Go Down"
+    PERFORMER "AC Slater & Lemtom"
+    INDEX 01 52:55:00
   TRACK 19 AUDIO
-    PERFORMER "HI-LO & DJ Deeon"
-    TITLE "Wanna Go Bang 2026"
-    INDEX 01 49:36:00
+    TITLE "Thrills (Walker & Royce Remix)"
+    PERFORMER "Peking Duk & Rico Nasty"
+    INDEX 01 54:22:00
   TRACK 20 AUDIO
-    PERFORMER "DJ HEARTSTRING & Secret Act"
-    TITLE "Now We Are Strangers"
-    INDEX 01 53:52:00
-  TRACK 21 AUDIO
-    PERFORMER "Aluna"
-    TITLE "Pistachio Milk"
-    INDEX 01 57:59:00
+    TITLE "Back 2 Basics"
+    PERFORMER "Duke Dumont ft. EV"
+    INDEX 01 56:01:00
