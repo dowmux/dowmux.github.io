@@ -2,138 +2,158 @@
 PERFORMER "Various Artists"
 FILE "mix.mp3" MP3
   TRACK 01 AUDIO
-    TITLE "Intro"
-    PERFORMER "Unknown Artist"
+    TITLE "ASOT"
+    PERFORMER "Intro"
     INDEX 01 00:00:00
   TRACK 02 AUDIO
-    TITLE "This Is Our Time (Dreamstate 2026 Anthem)"
-    PERFORMER "ALPHA 9"
-    INDEX 01 01:08:00
+    TITLE "Gravitational Arch Of 10"
+    PERFORMER "01. Vapour Space"
+    INDEX 01 01:02:00
   TRACK 03 AUDIO
-    TITLE "Green Heaven (Hodel Rework)"
-    PERFORMER "Vincent De Moor"
-    INDEX 01 03:53:00
-  TRACK 04 AUDIO
-    TITLE "Far Away (2026 Mix)"
-    PERFORMER "Mark Reeve"
-    INDEX 01 06:23:00
-  TRACK 05 AUDIO
-    TITLE "Let It All Blur"
-    PERFORMER "Hel:sløwed"
-    INDEX 01 07:50:00
-  TRACK 06 AUDIO
     TITLE "The Monkey Vibe"
-    PERFORMER "Station To Station & Blue Mora"
-    INDEX 01 11:03:00
+    PERFORMER "02. station2station & Blue Mora"
+    INDEX 01 04:08:00
+  TRACK 04 AUDIO
+    TITLE "Lost In The Night"
+    PERFORMER "03. POPOF"
+    INDEX 01 07:27:00
+  TRACK 05 AUDIO
+    TITLE "Figurati"
+    PERFORMER "04. Das Pharaoh & P.O.S."
+    INDEX 01 10:54:00
+  TRACK 06 AUDIO
+    TITLE "Oomph Ah!"
+    PERFORMER "05. Armin van Buuren & Aquastep"
+    INDEX 01 14:45:00
   TRACK 07 AUDIO
     TITLE "Who Do You Love Now"
-    PERFORMER "Ginchy"
-    INDEX 01 13:53:00
+    PERFORMER "06. Ginchy"
+    INDEX 01 17:34:00
   TRACK 08 AUDIO
-    TITLE "What If I Told You (Rising Star Remix)"
-    PERFORMER "Armin van Buuren X Douwe Bob"
-    INDEX 01 19:29:00
+    TITLE "Party Hard"
+    PERFORMER "07. ReOrder Pres. Crowd+Ctrl"
+    INDEX 01 20:26:00
   TRACK 09 AUDIO
-    TITLE "Empathy"
-    PERFORMER "RIVER & DEVERAUX"
-    INDEX 01 22:49:00
+    TITLE "Excessus Mentis"
+    PERFORMER "08. Belocca"
+    INDEX 01 23:17:00
   TRACK 10 AUDIO
-    TITLE "Into The Unknown (ASOT 2027 Anthem)"
-    PERFORMER "Armin van Buuren"
-    INDEX 01 24:55:00
+    TITLE "Control My Mind"
+    PERFORMER "09. Arti Prjct & Off Clouds"
+    INDEX 01 26:48:00
   TRACK 11 AUDIO
-    TITLE "Take My Hand"
-    PERFORMER "Benwal & Freddi"
-    INDEX 01 28:24:00
+    TITLE "Don’t Be Afraid vs. In My Mind (KhoMha Mashup)"
+    PERFORMER "10. Moonman & Ferry Corsten & Joris Voorn vs. Ivan Gough & Feenixpawl & Georgi Kay"
+    INDEX 01 29:29:00
   TRACK 12 AUDIO
-    TITLE "Feel The Heat"
-    PERFORMER "dj try"
-    INDEX 01 29:50:00
+    TITLE "Oblique vs. Innerbloom (KhoMha Mashup)"
+    PERFORMER "11. KhoMha vs. RÜFÜS DU SOL"
+    INDEX 01 31:48:00
   TRACK 13 AUDIO
-    TITLE "The Legacy"
-    PERFORMER "Sneijder X Saltwater"
-    INDEX 01 32:15:00
+    TITLE "Here In My Arms (Enjoy The Silence) (Bouras Remix)"
+    PERFORMER "12. Armin van Buuren & Silver Panda"
+    INDEX 01 35:15:00
   TRACK 14 AUDIO
-    TITLE "Echoes"
-    PERFORMER "XiJaro & Pitch ft. Brittany Egbert"
-    INDEX 01 35:05:00
+    TITLE "Fantasy"
+    PERFORMER "13. LUSU"
+    INDEX 01 38:38:00
   TRACK 15 AUDIO
-    TITLE "1998"
-    PERFORMER "Binary Finary & DuMonde"
-    INDEX 01 41:12:00
+    TITLE "Nira"
+    PERFORMER "14. Stoneface & Terminal"
+    INDEX 01 41:32:00
   TRACK 16 AUDIO
-    TITLE "The Moon Loves The Sun (Sean Tyas Remix)"
-    PERFORMER "The Moon ft. Nu Nrg"
-    INDEX 01 44:18:00
+    TITLE "Lost In Space"
+    PERFORMER "15. Armin van Buuren & Jorn van Deynhoven"
+    INDEX 01 44:05:00
   TRACK 17 AUDIO
-    TITLE "2 The Beat"
-    PERFORMER "Mark Sixma & Steve Dekay"
-    INDEX 01 46:48:00
+    TITLE "Feel The Heat"
+    PERFORMER "16. dj try"
+    INDEX 01 47:20:00
   TRACK 18 AUDIO
-    TITLE "Voodoo"
-    PERFORMER "Funk Tribu"
-    INDEX 01 48:25:00
+    TITLE "I Live For That Energy (ASOT 800 Theme) (Dan Harrison Remix)"
+    PERFORMER "17. Armin van Buuren"
+    INDEX 01 50:05:00
   TRACK 19 AUDIO
-    TITLE "Into The Light"
-    PERFORMER "SIKOTI"
-    INDEX 01 51:20:00
+    TITLE "Into The Unknown (ASOT 2027 Anthem)"
+    PERFORMER "18. Armin van Buuren"
+    INDEX 01 53:16:00
   TRACK 20 AUDIO
-    TITLE "The City Sleeps Tonight"
-    PERFORMER "Ben Gold ft. Zoe Lowe"
-    INDEX 01 55:57:00
+    TITLE "Skyfire (Ahmed Helmy & Doppenberg pres. HEL:BRG Remix)"
+    PERFORMER "19. Shogun ft. Melissa Loretta"
+    INDEX 01 56:51:00
   TRACK 21 AUDIO
-    TITLE "To The Ground (Helsloot Remix)"
-    PERFORMER "Matt Fax"
-    INDEX 01 60:32:00
+    TITLE "Scope"
+    PERFORMER "20. Simon Patterson"
+    INDEX 01 59:01:00
   TRACK 22 AUDIO
-    TITLE "The Divide"
-    PERFORMER "John Grand"
-    INDEX 01 66:10:00
+    TITLE "I Need A Breather"
+    PERFORMER "21. Hannah Laing & rhys from the sticks"
+    INDEX 01 62:33:00
   TRACK 23 AUDIO
-    TITLE "Obsidian"
-    PERFORMER "Kevin de Vries & Juan Elvadin"
-    INDEX 01 71:05:00
+    TITLE "Nava Shuru"
+    PERFORMER "22. Giorgia Angiuli & Molothav"
+    INDEX 01 66:04:00
   TRACK 24 AUDIO
-    TITLE "Free"
-    PERFORMER "SØNIN & DJ CØSMIC DREAM"
-    INDEX 01 75:40:00
+    TITLE "Orbion (Space 92 Remix)"
+    PERFORMER "23. Armin van Buuren"
+    INDEX 01 69:07:00
   TRACK 25 AUDIO
-    TITLE "Avril"
-    PERFORMER "SØNIN & Orkidea"
-    INDEX 01 79:07:00
+    TITLE "La Vida Loca"
+    PERFORMER "24. Karla Blum"
+    INDEX 01 71:39:00
   TRACK 26 AUDIO
-    TITLE "Launch Control"
-    PERFORMER "Nitrous Oxide"
-    INDEX 01 84:42:00
+    TITLE "Sonic Samba vs. Love Is A Drug (Armin van Buuren Mashup)"
+    PERFORMER "25. Armin van Buuren & Anne Gudrun"
+    INDEX 01 75:12:00
   TRACK 27 AUDIO
-    TITLE "Oh, How I Miss You (Club Mix)"
-    PERFORMER "Ferry Corsten & Eddo Brandwijk"
-    INDEX 01 88:10:00
+    TITLE "1998"
+    PERFORMER "26. Binary Finary & DuMonde"
+    INDEX 01 78:06:00
   TRACK 28 AUDIO
-    TITLE "Sentimental Ultra"
-    PERFORMER "DJ HEARTSTRING & Spriitzz"
-    INDEX 01 93:00:00
+    TITLE "Silence"
+    PERFORMER "27. Armin van Buuren & Eli Brown"
+    INDEX 01 80:21:00
   TRACK 29 AUDIO
-    TITLE "Submission"
-    PERFORMER "Lostly"
-    INDEX 01 95:58:00
+    TITLE "Equinox"
+    PERFORMER "28. David Forbes"
+    INDEX 01 84:50:00
   TRACK 30 AUDIO
-    TITLE "Believe In More"
-    PERFORMER "dj try"
-    INDEX 01 100:00:00
+    TITLE "Angels Cry (Rising Star Remix)"
+    PERFORMER "29. Armin van Buuren ft. Jonathan Mendelsohn"
+    INDEX 01 88:00:00
   TRACK 31 AUDIO
-    TITLE "Miss A Day"
-    PERFORMER "Ruben de Ronde pres. NRG2000 X ATN"
-    INDEX 01 104:30:00
+    TITLE "Gecko"
+    PERFORMER "30. Mauro Picotto & Mark Sherry"
+    INDEX 01 92:11:00
   TRACK 32 AUDIO
-    TITLE "Latitude 38.9"
-    PERFORMER "Tai Woffinden & SUPERSTRINGS"
-    INDEX 01 107:55:00
+    TITLE "Zeitreise (Time Voyage)"
+    PERFORMER "31. Talla 2XLC & Dark Moon"
+    INDEX 01 96:03:00
   TRACK 33 AUDIO
-    TITLE "Rise Up"
-    PERFORMER "Ferry Corsten & Ruben de Ronde pres. NRG2000"
-    INDEX 01 112:06:00
+    TITLE "Cooked"
+    PERFORMER "32. Marie Vaunt & Olly James & MDDLTN & Nico La Nova"
+    INDEX 01 98:29:00
   TRACK 34 AUDIO
-    TITLE "Persiste"
-    PERFORMER "Ferry Corsten"
-    INDEX 01 116:01:00
+    TITLE "The Prophet"
+    PERFORMER "33. Armin van Buuren & CJ Bolland"
+    INDEX 01 101:12:00
+  TRACK 35 AUDIO
+    TITLE "Strange World (John Askew Remix)"
+    PERFORMER "34. M.I.K.E. pres. Push"
+    INDEX 01 104:45:00
+  TRACK 36 AUDIO
+    TITLE "Aegean"
+    PERFORMER "35. Jakoby"
+    INDEX 01 108:43:00
+  TRACK 37 AUDIO
+    TITLE "The Awakening"
+    PERFORMER "36. Armin van Buuren & Dan Harrison"
+    INDEX 01 111:48:00
+  TRACK 38 AUDIO
+    TITLE "Go All Night"
+    PERFORMER "37. Armin van Buuren ft. Mary Jensen"
+    INDEX 01 115:26:00
+  TRACK 39 AUDIO
+    TITLE "Always You (ASOT 2026 ELEVATION Anthem)"
+    PERFORMER "38. Armin van Buuren & Richard Durand & Dicosis"
+    INDEX 01 118:53:00
