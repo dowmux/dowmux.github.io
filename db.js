@@ -4,7 +4,7 @@ export const albumDatabase = [
         performer: "Above & Beyond",
         albumName: "Above & Beyond - Group Therapy 704",
         imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGjoW5q096B5IRX8o33sHrkGTkf5QguVxcDr5bRROpM1D_WHHErmXE4cfY&s=10",
-        musicUrl: "grouptherapy.aac",
+        musicUrl: "grouptherapy.m4a",
         cueUrl: "grouptherapy.cue" // Путь к вашему локальному или внешнему .cue файлу
     },
     {
@@ -12,7 +12,7 @@ export const albumDatabase = [
         performer: "Oliver Heldens",
         albumName: "Heldeep Radio #646",
         imageUrl: "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/17/5b/de/175bdeb3-74a0-836e-6118-4310eef22fe4/mza_1279829827300431381.jpg/400x400bb.webp",
-        musicUrl: "HeldeepRadio.aac",
+        musicUrl: "HeldeepRadio.m4a",
         cueUrl: "HeldeepRadio.cue" // Путь к другому .cue файлу
     },
     {
@@ -44,7 +44,7 @@ export const albumDatabase = [
         performer: "Armin van Buuren – A State Of Trance",
         albumName: "Armin van Buuren – A State Of Trance 1304",
         imageUrl: "http://trancecentury.com/wp-content/uploads/2020/09/arminvanbuuren.jpg",
-        musicUrl: "asot.aac",
+        musicUrl: "asot.m4a",
         cueUrl: "asot.cue" // Путь к другому .cue файлу
     },
     {
