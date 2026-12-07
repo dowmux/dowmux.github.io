@@ -2,86 +2,86 @@
 PERFORMER "Various Artists"
 FILE "mix.mp3" MP3
   TRACK 01 AUDIO
-    TITLE "Oliver Heldens"
-    PERFORMER "Heldeep Radio"
+    TITLE "Heldeep Radio 648"
+    PERFORMER "Oliver Heldens"
     INDEX 01 00:00:00
   TRACK 02 AUDIO
+    TITLE "We Don't Need"
+    PERFORMER "G-POL & MORTEN"
+    INDEX 01 01:04:00
+  TRACK 03 AUDIO
     TITLE "I Get Love"
     PERFORMER "JØRD"
-    INDEX 01 00:39:00
-  TRACK 03 AUDIO
-    TITLE "Get Some Lovin'"
-    PERFORMER "Alaia & Gallo"
-    INDEX 01 04:41:00
+    INDEX 01 03:42:00
   TRACK 04 AUDIO
-    TITLE "Love Dub Down"
-    PERFORMER "CamelPhat"
-    INDEX 01 06:11:00
+    TITLE "5432!"
+    PERFORMER "Barry Can't Swim ft. Erick The Architect"
+    INDEX 01 07:44:00
   TRACK 05 AUDIO
-    TITLE "In My Dreams"
-    PERFORMER "Hayden James & Loods"
-    INDEX 01 08:03:00
+    TITLE "Deeper Love"
+    PERFORMER "Solardo"
+    INDEX 01 10:34:00
   TRACK 06 AUDIO
-    TITLE "DON'T BELIEVE IT (Kasablanca Remix)"
-    PERFORMER "John Summit & Absolutely"
-    INDEX 01 09:48:00
+    TITLE "Justice"
+    PERFORMER "Adam Ten & Kino Todo & Tair Haim"
+    INDEX 01 13:04:00
   TRACK 07 AUDIO
-    TITLE "Greetings Earthlings"
-    PERFORMER "Rebūke"
-    INDEX 01 12:24:00
+    TITLE "Nicole Kidman"
+    PERFORMER "WILL K"
+    INDEX 01 14:34:00
   TRACK 08 AUDIO
-    TITLE "Dimma"
-    PERFORMER "Weska & Ekko"
-    INDEX 01 16:23:00
+    TITLE "Pull Up & Bounce (Don Diablo Edit)"
+    PERFORMER "BRANDON"
+    INDEX 01 16:05:00
   TRACK 09 AUDIO
-    TITLE "Be Free"
-    PERFORMER "BLOND:ISH & HAYLA"
-    INDEX 01 21:35:00
+    TITLE "Crystallise"
+    PERFORMER "Pete Tong & Poppy Baskcomb"
+    INDEX 01 17:18:00
   TRACK 10 AUDIO
-    TITLE "Lost (In All The Lights)"
-    PERFORMER "Cassian"
-    INDEX 01 24:34:00
+    TITLE "It's Like That"
+    PERFORMER "ALOK & Volkoder & Run DMC"
+    INDEX 01 20:30:00
   TRACK 11 AUDIO
-    TITLE "Feel The Power"
-    PERFORMER "IDEMI"
-    INDEX 01 28:30:00
+    TITLE "London"
+    PERFORMER "MORTEN & David Guetta ft. Tinie Tempah"
+    INDEX 01 22:28:00
   TRACK 12 AUDIO
-    TITLE "Way To Go (Kolter Tripped Out Mix)"
-    PERFORMER "Empire Of The Sun"
-    INDEX 01 32:17:00
+    TITLE "Time"
+    PERFORMER "ALOK & Massano"
+    INDEX 01 24:04:00
   TRACK 13 AUDIO
-    TITLE "Beat The Street"
-    PERFORMER "Riordan & Caleb Laurenson"
-    INDEX 01 36:53:00
+    TITLE "Worldwide"
+    PERFORMER "PAWSA"
+    INDEX 01 26:40:00
   TRACK 14 AUDIO
-    TITLE "SHAKING"
-    PERFORMER "Bushbaby"
-    INDEX 01 38:20:00
+    TITLE "Don't Play Around (from GTAVI: The Album)"
+    PERFORMER "CHRIS STASSY & KETTAMA"
+    INDEX 01 31:18:00
   TRACK 15 AUDIO
-    TITLE "Lay All Your Love On Me (Oliver Heldens Remix)"
-    PERFORMER "ABBA"
-    INDEX 01 40:45:00
+    TITLE "Everything"
+    PERFORMER "Anna Lunoe"
+    INDEX 01 35:40:00
   TRACK 16 AUDIO
-    TITLE "Don't Laugh"
-    PERFORMER "Argy & Goom Gum & Josh Wink"
-    INDEX 01 44:32:00
+    TITLE "Dontcha"
+    PERFORMER "HNGT & Victor Ruiz"
+    INDEX 01 38:20:00
   TRACK 17 AUDIO
-    TITLE "Money Dance"
-    PERFORMER "CHASEWEST & Will Sass & Benni Ola ft. UNIIQU3"
-    INDEX 01 47:07:00
+    TITLE "Innerbass"
+    PERFORMER "LUSU & Wehbba"
+    INDEX 01 42:50:00
   TRACK 18 AUDIO
-    TITLE "Gimme Dat"
-    PERFORMER "MORTEN"
-    INDEX 01 49:32:00
+    TITLE "The Bells"
+    PERFORMER "HI-LO"
+    INDEX 01 47:14:00
   TRACK 19 AUDIO
-    TITLE "About To Go Down"
-    PERFORMER "AC Slater & Lemtom"
-    INDEX 01 52:55:00
+    TITLE "Bring It"
+    PERFORMER "Malugi & Diffrent"
+    INDEX 01 51:24:00
   TRACK 20 AUDIO
-    TITLE "Thrills (Walker & Royce Remix)"
-    PERFORMER "Peking Duk & Rico Nasty"
-    INDEX 01 54:22:00
+    TITLE "Need To Feel Loved"
+    PERFORMER "Tiësto & Reflekt ft. Delline Bass"
+    INDEX 01 53:22:00
   TRACK 21 AUDIO
-    TITLE "Back 2 Basics"
-    PERFORMER "Duke Dumont ft. EV"
-    INDEX 01 56:01:00
+    TITLE "Silencio"
+    PERFORMER "Empirical ft. Sussy Rohon"
+    INDEX 01 57:46:00
