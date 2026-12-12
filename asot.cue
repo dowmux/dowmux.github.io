@@ -2,134 +2,158 @@
 PERFORMER "Various Artists"
 FILE "mix.mp3" MP3
   TRACK 01 AUDIO
-    TITLE "A State Of Trance 1306 (Residency Mix by Ferry Corsten)"
+    TITLE "A State Of Trance 1307 (Guest: The Rocketman)"
     PERFORMER "Armin van Buuren"
     INDEX 01 00:00:00
   TRACK 02 AUDIO
+    TITLE "Under The Stars"
+    PERFORMER "Goontha"
+    INDEX 01 01:11:00
+  TRACK 03 AUDIO
     TITLE "Signals"
     PERFORMER "Beatsole"
-    INDEX 01 01:12:00
-  TRACK 03 AUDIO
-    TITLE "Warrior (Ruben de Ronde & P.O.U Remix)"
-    PERFORMER "Warrior ft. Stacey Charles"
-    INDEX 01 04:10:00
+    INDEX 01 05:11:00
   TRACK 04 AUDIO
-    TITLE "Party Hard"
-    PERFORMER "Reorder & Jordan Tobias pres. Crowd+Ctrl"
-    INDEX 01 06:08:00
+    TITLE "Who Do You Love"
+    PERFORMER "Ginchy"
+    INDEX 01 07:23:00
   TRACK 05 AUDIO
-    TITLE "Last Forever"
-    PERFORMER "Innēr Sense"
-    INDEX 01 09:05:00
+    TITLE "Lost In The Night"
+    PERFORMER "POPOF"
+    INDEX 01 10:36:00
   TRACK 06 AUDIO
-    TITLE "Solitude"
-    PERFORMER "Monzilla"
-    INDEX 01 11:52:00
+    TITLE "Play With The Voice (Armin van Buuren & AVIRA Remix)"
+    PERFORMER "Joe T Vannelli ft. Csilla"
+    INDEX 01 13:11:00
   TRACK 07 AUDIO
-    TITLE "Jump The Next Train (Omar Sherif Remix)"
-    PERFORMER "Young Parisians ft. Ben Lost"
-    INDEX 01 14:42:00
+    TITLE "Solar"
+    PERFORMER "Abstract Vision"
+    INDEX 01 17:11:00
   TRACK 08 AUDIO
-    TITLE "Don’t Give Up (dj try Remix)"
-    PERFORMER "Chicane ft. Bryan Adams"
-    INDEX 01 17:45:00
-  TRACK 09 AUDIO
-    TITLE "Universal Healing"
-    PERFORMER "Chris Metcalfe & Sue McLaren"
-    INDEX 01 20:04:00
-  TRACK 10 AUDIO
-    TITLE "Everlasting (W&W Remix)"
+    TITLE "Everlasting (W&W Out-A-Space Remix)"
     PERFORMER "Armin van Buuren ft. SACHA"
-    INDEX 01 24:52:00
+    INDEX 01 19:25:00
+  TRACK 09 AUDIO
+    TITLE "Walk On The Sun"
+    PERFORMER "Paul van Dyk & Key4050 & Ronski Speed"
+    INDEX 01 23:51:00
+  TRACK 10 AUDIO
+    TITLE "Destiny"
+    PERFORMER "Ciaran McAuley"
+    INDEX 01 26:50:00
   TRACK 11 AUDIO
-    TITLE "Pressure"
-    PERFORMER "RSCL & S3PPA"
-    INDEX 01 29:30:00
+    TITLE "Innervoices"
+    PERFORMER "2nd Chemistry & Skyvol"
+    INDEX 01 29:21:00
   TRACK 12 AUDIO
-    TITLE "Alright, Here We Go!"
-    PERFORMER "Ben Gold"
-    INDEX 01 31:51:00
+    TITLE "Virtuality"
+    PERFORMER "Renegade System"
+    INDEX 01 31:58:00
   TRACK 13 AUDIO
-    TITLE "The Prophet"
-    PERFORMER "Armin van Buuren & CJ Bolland"
-    INDEX 01 33:14:00
+    TITLE "Still Mine"
+    PERFORMER "Transit & Villa Savoye"
+    INDEX 01 34:15:00
   TRACK 14 AUDIO
-    TITLE "La Vida Loca"
-    PERFORMER "Karla Blum"
-    INDEX 01 34:53:00
+    TITLE "Different Places"
+    PERFORMER "Nitrous Oxide & TJAM"
+    INDEX 01 37:14:00
   TRACK 15 AUDIO
-    TITLE "Diamondback (Paul Denton Remix)"
-    PERFORMER "Mekka"
-    INDEX 01 40:42:00
+    TITLE "Stay Right Here"
+    PERFORMER "HIFEER & Martin Noiserz & REVLIN"
+    INDEX 01 39:58:00
   TRACK 16 AUDIO
-    TITLE "Tonight"
-    PERFORMER "Lefrix"
-    INDEX 01 43:15:00
+    TITLE "The Arches"
+    PERFORMER "Will Atkinson"
+    INDEX 01 43:21:00
   TRACK 17 AUDIO
-    TITLE "Azure"
-    PERFORMER "StanV & Krevix"
-    INDEX 01 45:43:00
+    TITLE "Lost & Found"
+    PERFORMER "onTune"
+    INDEX 01 45:40:00
   TRACK 18 AUDIO
-    TITLE "Rhino (Renegade System Remix)"
-    PERFORMER "Sneijder & Billy Gillies"
-    INDEX 01 48:19:00
+    TITLE "Bodies On The Floor"
+    PERFORMER "ANDATA X Trancemaster Krause"
+    INDEX 01 48:45:00
   TRACK 19 AUDIO
-    TITLE "Cloudwalking (Corti Organ Remix)"
-    PERFORMER "Pulser"
-    INDEX 01 50:40:00
+    TITLE "Drifting Away (Aida Arko Remix)"
+    PERFORMER "Lange ft. Skye"
+    INDEX 01 50:47:00
   TRACK 20 AUDIO
-    TITLE "Ocean Sun"
-    PERFORMER "Skyvol & Edu Bravo"
-    INDEX 01 55:56:00
+    TITLE "Saving Light"
+    PERFORMER "Gareth Emery & STANDERWICK ft. HALIENE"
+    INDEX 01 56:10:00
   TRACK 21 AUDIO
-    TITLE "Let It All Blur"
-    PERFORMER "Hel:sløwed"
-    INDEX 01 60:58:00
+    TITLE "Good Stuff"
+    PERFORMER "The Rocketman & JOKESONYOU ft. ROWN"
+    INDEX 01 61:13:00
   TRACK 22 AUDIO
-    TITLE "Total Eclipse (UUFO Progressive Mix)"
-    PERFORMER "Ferry Corsten & Chris Howard & UUFO"
-    INDEX 01 65:22:00
+    TITLE "Make You Move"
+    PERFORMER "The Rocketman & Afem Syko"
+    INDEX 01 64:41:00
   TRACK 23 AUDIO
-    TITLE "Time Traveller"
-    PERFORMER "Ruben de Ronde & ARISEY & Taly Shum"
-    INDEX 01 70:13:00
+    TITLE "Under My Skin"
+    PERFORMER "The Rocketman & Hannah Laing & Felyn"
+    INDEX 01 67:54:00
   TRACK 24 AUDIO
-    TITLE "Obsidian"
-    PERFORMER "Rodrigo Deem & Kanan"
-    INDEX 01 74:38:00
+    TITLE "Blinded"
+    PERFORMER "The Rocketman & Exceed"
+    INDEX 01 71:14:00
   TRACK 25 AUDIO
-    TITLE "Sky Bird"
-    PERFORMER "Genix"
-    INDEX 01 79:00:00
+    TITLE "Planet B"
+    PERFORMER "The Rocketman & Panteros666"
+    INDEX 01 75:24:00
   TRACK 26 AUDIO
-    TITLE "Knew You Better"
-    PERFORMER "KAMA"
-    INDEX 01 83:00:00
+    TITLE "Mirage"
+    PERFORMER "The Rocketman & Edo"
+    INDEX 01 78:49:00
   TRACK 27 AUDIO
-    TITLE "Green Heaven (Hodel Rework)"
-    PERFORMER "Vincent De Moor"
-    INDEX 01 88:02:00
+    TITLE "Amsterdance"
+    PERFORMER "The Rocketman & LAWTON ft. DOOLIE"
+    INDEX 01 82:14:00
   TRACK 28 AUDIO
-    TITLE "Silver Bath (Fish56Octagon Remix)"
-    PERFORMER "Plastic Boy"
-    INDEX 01 94:36:00
+    TITLE "Extatic Mind"
+    PERFORMER "The Rocketman & Ruben de Ronde pres. NRG2000 ft. Matilda Funke"
+    INDEX 01 85:19:00
   TRACK 29 AUDIO
-    TITLE "Plasmadrone"
-    PERFORMER "Key4050"
-    INDEX 01 98:42:00
+    TITLE "Oh Lord"
+    PERFORMER "The Rocketman ft. Nano"
+    INDEX 01 89:00:00
   TRACK 30 AUDIO
-    TITLE "All The Things"
-    PERFORMER "SUPERSTRINGS"
-    INDEX 01 102:40:00
+    TITLE "That Feeling"
+    PERFORMER "The Rocketman & Joyhauser"
+    INDEX 01 93:08:00
   TRACK 31 AUDIO
-    TITLE "Thoughts Of You"
-    PERFORMER "CIElll"
-    INDEX 01 106:58:00
+    TITLE "Access"
+    PERFORMER "The Rocketman & Tai Woffinden & DJ Misjah & DJ Tim"
+    INDEX 01 96:22:00
   TRACK 32 AUDIO
-    TITLE "Afterlife"
-    PERFORMER "The Quest"
-    INDEX 01 111:40:00
+    TITLE "I Don’t Care"
+    PERFORMER "The Rocketman & AIROD"
+    INDEX 01 99:45:00
   TRACK 33 AUDIO
-    TITLE "Empathy"
-    PERFORMER "RIVER & DEVERAUX"
-    INDEX 01 116:00:00
+    TITLE "Los Ricos"
+    PERFORMER "Bassjackers & The Rocketman"
+    INDEX 01 103:07:00
+  TRACK 34 AUDIO
+    TITLE "Brasil"
+    PERFORMER "The Rocketman & SHVDZ"
+    INDEX 01 104:42:00
+  TRACK 35 AUDIO
+    TITLE "Round & Round"
+    PERFORMER "The Rocketman & TMPL"
+    INDEX 01 107:29:00
+  TRACK 36 AUDIO
+    TITLE "Here We Go"
+    PERFORMER "Showtek & The Rocketman"
+    INDEX 01 110:45:00
+  TRACK 37 AUDIO
+    TITLE "Do It Like That"
+    PERFORMER "Pawlowski & The Rocketman"
+    INDEX 01 112:26:00
+  TRACK 38 AUDIO
+    TITLE "Disclaimer"
+    PERFORMER "The Rocketman & Uberjak’d"
+    INDEX 01 115:25:00
+  TRACK 39 AUDIO
+    TITLE "Born An Outcast"
+    PERFORMER "The Rocketman"
+    INDEX 01 117:30:00
