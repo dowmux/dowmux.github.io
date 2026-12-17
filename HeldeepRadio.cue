@@ -1,87 +1,79 @@
-﻿TITLE "Radio Show / Mix"
-PERFORMER "Various Artists"
-FILE "mix.mp3" MP3
+﻿PERFORMER "Oliver Heldens"
+TITLE "Heldeep Radio #649 (2026-12-11)"
+FILE "Oliver Heldens - Heldeep Radio 649.mp3" MP3
   TRACK 01 AUDIO
-    TITLE "Heldeep Radio 648"
-    PERFORMER "Oliver Heldens"
-    INDEX 01 00:00:00
+    PERFORMER "Vintage Culture & Nariman feat. Solin"
+    TITLE "Peach"
+    INDEX 01 00:55:00
   TRACK 02 AUDIO
-    TITLE "We Don't Need"
-    PERFORMER "G-POL & MORTEN"
-    INDEX 01 01:04:00
+    PERFORMER "Joel Corry"
+    TITLE "U Remind Me"
+    INDEX 01 02:39:00
   TRACK 03 AUDIO
-    TITLE "I Get Love"
     PERFORMER "JØRD"
-    INDEX 01 03:42:00
+    TITLE "I Get Love"
+    INDEX 01 05:28:00
   TRACK 04 AUDIO
-    TITLE "5432!"
-    PERFORMER "Barry Can't Swim ft. Erick The Architect"
-    INDEX 01 07:44:00
+    PERFORMER "ZHU, Dansyn & Local Singles"
+    TITLE "Into The Fire"
+    INDEX 01 09:28:00
   TRACK 05 AUDIO
-    TITLE "Deeper Love"
-    PERFORMER "Solardo"
-    INDEX 01 10:34:00
+    PERFORMER "ALOK & Cat Dealers"
+    TITLE "Shawty (Low Low Low)"
+    INDEX 01 11:28:00
   TRACK 06 AUDIO
-    TITLE "Justice"
-    PERFORMER "Adam Ten & Kino Todo & Tair Haim"
-    INDEX 01 13:04:00
+    PERFORMER "Larry Latenight"
+    TITLE "Addicted"
+    INDEX 01 14:32:00
   TRACK 07 AUDIO
-    TITLE "Nicole Kidman"
-    PERFORMER "WILL K"
-    INDEX 01 14:34:00
+    PERFORMER "Omar+"
+    TITLE "White Jeep"
+    INDEX 01 18:58:00
   TRACK 08 AUDIO
-    TITLE "Pull Up & Bounce (Don Diablo Edit)"
-    PERFORMER "BRANDON"
-    INDEX 01 16:05:00
+    PERFORMER "Wave Wave"
+    TITLE "Bad Girl Stuff"
+    INDEX 01 21:04:00
   TRACK 09 AUDIO
-    TITLE "Crystallise"
-    PERFORMER "Pete Tong & Poppy Baskcomb"
-    INDEX 01 17:18:00
+    PERFORMER "bradeazy & Nico Falla"
+    TITLE "Do It Right"
+    INDEX 01 22:32:00
   TRACK 10 AUDIO
-    TITLE "It's Like That"
-    PERFORMER "ALOK & Volkoder & Run DMC"
-    INDEX 01 20:30:00
+    PERFORMER "Max Styler feat. Kuuda"
+    TITLE "Love Forever (Joseph Capriati Remix)"
+    INDEX 01 24:15:00
   TRACK 11 AUDIO
-    TITLE "London"
-    PERFORMER "MORTEN & David Guetta ft. Tinie Tempah"
-    INDEX 01 22:28:00
+    PERFORMER "Sidney Charles & Cam Stockman feat. Eliza Rose"
+    TITLE "More Than A Friend"
+    INDEX 01 25:46:00
   TRACK 12 AUDIO
-    TITLE "Time"
-    PERFORMER "ALOK & Massano"
-    INDEX 01 24:04:00
+    PERFORMER "Matroda & Alex Mills"
+    TITLE "Take Me Up"
+    INDEX 01 31:08:00
   TRACK 13 AUDIO
-    TITLE "Worldwide"
-    PERFORMER "PAWSA"
-    INDEX 01 26:40:00
+    PERFORMER "Simas & Beltran"
+    TITLE "Campo Belo"
+    INDEX 01 34:32:00
   TRACK 14 AUDIO
-    TITLE "Don't Play Around (from GTAVI: The Album)"
-    PERFORMER "CHRIS STASSY & KETTAMA"
-    INDEX 01 31:18:00
+    PERFORMER "Kolter"
+    TITLE "Hey Everybody (Back In The Dance) (FISHER Remix)"
+    INDEX 01 36:58:00
   TRACK 15 AUDIO
-    TITLE "Everything"
-    PERFORMER "Anna Lunoe"
-    INDEX 01 35:40:00
+    PERFORMER "The Martinez Brothers & Baby Keem"
+    TITLE "Midnight Drill"
+    INDEX 01 40:50:00
   TRACK 16 AUDIO
-    TITLE "Dontcha"
-    PERFORMER "HNGT & Victor Ruiz"
-    INDEX 01 38:20:00
+    PERFORMER "RSCL & S3PPA"
+    TITLE "Pressure"
+    INDEX 01 43:57:00
   TRACK 17 AUDIO
-    TITLE "Innerbass"
-    PERFORMER "LUSU & Wehbba"
-    INDEX 01 42:50:00
-  TRACK 18 AUDIO
-    TITLE "The Bells"
     PERFORMER "HI-LO"
-    INDEX 01 47:14:00
+    TITLE "The Bells"
+    INDEX 01 49:07:00
+  TRACK 18 AUDIO
+    PERFORMER "Lefrix"
+    TITLE "Tonight"
+    INDEX 01 53:19:00
   TRACK 19 AUDIO
-    TITLE "Bring It"
-    PERFORMER "Malugi & Diffrent"
-    INDEX 01 51:24:00
-  TRACK 20 AUDIO
-    TITLE "Need To Feel Loved"
-    PERFORMER "Tiësto & Reflekt ft. Delline Bass"
-    INDEX 01 53:22:00
-  TRACK 21 AUDIO
-    TITLE "Silencio"
-    PERFORMER "Empirical ft. Sussy Rohon"
-    INDEX 01 57:46:00
+    PERFORMER "Hannah Laing & rhys from the sticks"
+    TITLE "I Need A Breather"
+    INDEX 01 56:29:00
