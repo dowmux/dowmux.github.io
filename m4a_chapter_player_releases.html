@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M4A Chapter Player</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --card-active: #13233a;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --btn-primary: #1f6feb;
+      --btn-secondary: #21262d;
+      --text-main: #f0f6fc;
+      --text-muted: #8b949e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px 16px;
+    }
+
+    .player-app {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Список релизов */
+    .releases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .release-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s, background 0.2s, transform 0.1s;
+    }
+
+    .release-card:hover {
+      border-color: #484f58;
+    }
+
+    .release-card:active {
+      transform: scale(0.98);
+    }
+
+    .release-card.active {
+      background: var(--card-active);
+      border-color: var(--accent);
+    }
+
+    .release-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .release-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .release-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Обложка 450x450px */
+    .artwork-wrap {
+      width: 450px;
+      height: 450px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 4px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .artwork-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .artwork-placeholder {
+      color: var(--text-muted);
+      font-size: 64px;
+    }
+
+    .current-title {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 0.95fr 1fr;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--btn-secondary);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 12px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-play {
+      background: var(--accent);
+      color: #0d1117;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-forward {
+      color: var(--accent);
+    }
+
+    .chapters-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chapter-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .chapter-item:hover {
+      border-color: #484f58;
+    }
+
+    .chapter-item.active {
+      background: var(--card-active);
+      border-color: var(--accent);
+    }
+
+    .chapter-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .chapter-title {
+      font-size: 14px;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .chapter-item.active .chapter-title {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .chapter-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chapter-item.active .chapter-time {
+      color: #a5d6ff;
+    }
+
+    .playing-badge {
+      color: var(--accent);
+      font-size: 14px;
+      display: none;
+    }
+
+    .chapter-item.active .playing-badge {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="player-app">
+  <div class="section-label">РЕЛИЗЫ</div>
+  <div class="releases-grid" id="releasesGrid"></div>
+
+  <div class="artwork-wrap">
+    <img id="artworkImg" alt="Обложка релиза" />
+    <span class="artwork-placeholder" id="artworkPlaceholder">🎵</span>
+  </div>
+
+  <div class="current-title" id="currentTitle">Выберите релиз</div>
+
+  <div class="progress-row">
+    <span id="currentTime">00:00</span>
+    <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1" disabled />
+    <span id="totalTime">00:00</span>
+  </div>
+
+  <div class="controls">
+    <button id="btnPrev" disabled>⏮ Пред.</button>
+    <button id="btnPlay" class="btn-play" disabled>▶ Играть</button>
+    <button id="btnForward" class="btn-forward" disabled>+30с ↻</button>
+    <button id="btnNext" disabled>След. ⏭</button>
+  </div>
+
+  <div class="section-label">ТРЕКЛИСТ / ГЛАВЫ</div>
+  <div class="chapters-list" id="chaptersList"></div>
+
+  <audio id="audio" crossorigin="anonymous"></audio>
+</div>
+
+<script>
+  // =========================================================================
+  // СПИСОК РЕЛИЗОВ (укажите ваши ссылки на .m4a файлы и опциональные обложки)
+  // =========================================================================
+  const RELEASES = [
+    {
+      title: "Oliver Heldens — Heldeep Radio #649",
+      subtitle: "2026-12-11 • M4A Chapters",
+      url: "audio/heldeep_radio_649.m4a",
+      fallbackCover: ""
+    },
+    {
+      title: "Matt Darey — Nocturnal",
+      subtitle: "S107 Recordings • M4A Chapters",
+      url: "audio/matt_darey_nocturnal.m4a",
+      fallbackCover: ""
+    },
+    {
+      title: "A State of Trance 1297",
+      subtitle: "Armin van Buuren • M4A Chapters",
+      url: "audio/asot_1297.m4a",
+      fallbackCover: ""
+    },
+    {
+      title: "A State of Trance 1297",
+      subtitle: "Armin van Buuren • M4A Chapters",
+      url: "audio/asot_1297.m4a",
+      fallbackCover: ""
+    }
+  ];
+
+  const releasesGrid = document.getElementById('releasesGrid');
+  const audio = document.getElementById('audio');
+  const artworkImg = document.getElementById('artworkImg');
+  const artworkPlaceholder = document.getElementById('artworkPlaceholder');
+  const currentTitle = document.getElementById('currentTitle');
+  const currentTimeEl = document.getElementById('currentTime');
+  const totalTimeEl = document.getElementById('totalTime');
+  const seekBar = document.getElementById('seekBar');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnForward = document.getElementById('btnForward');
+  const btnNext = document.getElementById('btnNext');
+  const chaptersList = document.getElementById('chaptersList');
+
+  let chapters = [];
+  let activeChapterIndex = -1;
+  let activeReleaseIndex = -1;
+  let coverDataUrl = null;
+
+  // Отрисовка карточек релизов
+  function renderReleases() {
+    releasesGrid.innerHTML = '';
+    RELEASES.forEach((rel, idx) => {
+      const card = document.createElement('div');
+      card.className = 'release-card';
+      card.dataset.index = idx;
+      card.innerHTML = `
+        <div class="release-badge">РЕЛИЗ #${idx + 1}</div>
+        <div class="release-name">${escapeHtml(rel.title)}</div>
+        <div class="release-sub">${escapeHtml(rel.subtitle || '')}</div>
+      `;
+      card.addEventListener('click', () => loadRelease(idx));
+      releasesGrid.appendChild(card);
+    });
+  }
+
+  async function loadRelease(index) {
+    const release = RELEASES[index];
+    if (!release) return;
+
+    activeReleaseIndex = index;
+    document.querySelectorAll('.release-card').forEach((card, i) => {
+      card.classList.toggle('active', i === index);
+    });
+
+    if (coverDataUrl && coverDataUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(coverDataUrl);
+    }
+
+    chapters = [];
+    activeChapterIndex = -1;
+    coverDataUrl = null;
+    chaptersList.innerHTML = '';
+    currentTitle.textContent = 'Загрузка релиза...';
+    seekBar.value = 0;
+    currentTimeEl.textContent = '00:00';
+    totalTimeEl.textContent = '00:00';
+
+    audio.src = release.url;
+    audio.load();
+
+    try {
+      const response = await fetch(release.url);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const buffer = await response.arrayBuffer();
+      const parsed = parseM4a(buffer);
+
+      const finalCover = parsed.coverUrl || release.fallbackCover || null;
+      if (finalCover) {
+        coverDataUrl = finalCover;
+        artworkImg.src = finalCover;
+        artworkImg.style.display = 'block';
+        artworkPlaceholder.style.display = 'none';
+      } else {
+        artworkImg.style.display = 'none';
+        artworkPlaceholder.style.display = 'block';
+      }
+
+      chapters = parsed.chapters;
+      renderChapters();
+
+      if (chapters.length > 0) {
+        currentTitle.textContent = chapters[0].title;
+      } else {
+        currentTitle.textContent = release.title;
+      }
+
+      enableControls();
+      await audio.play();
+      updatePlayButton();
+      setupMediaSession(release.title);
+    } catch (err) {
+      console.error('Ошибка загрузки файла:', err);
+      if (release.fallbackCover) {
+        coverDataUrl = release.fallbackCover;
+        artworkImg.src = release.fallbackCover;
+        artworkImg.style.display = 'block';
+        artworkPlaceholder.style.display = 'none';
+      } else {
+        artworkImg.style.display = 'none';
+        artworkPlaceholder.style.display = 'block';
+      }
+      currentTitle.textContent = release.title;
+      enableControls();
+      audio.play().catch(() => {});
+      setupMediaSession(release.title);
+    }
+  }
+
+  function enableControls() {
+    seekBar.disabled = false;
+    btnPlay.disabled = false;
+    btnForward.disabled = false;
+    btnPrev.disabled = chapters.length === 0;
+    btnNext.disabled = chapters.length === 0;
+  }
+
+  btnPlay.addEventListener('click', () => {
+    if (audio.paused) audio.play();
+    else audio.pause();
+  });
+
+  audio.addEventListener('play', updatePlayButton);
+  audio.addEventListener('pause', updatePlayButton);
+
+  function updatePlayButton() {
+    btnPlay.textContent = audio.paused ? '▶ Играть' : '⏸ Пауза';
+  }
+
+  btnForward.addEventListener('click', () => {
+    if (!isNaN(audio.duration)) {
+      audio.currentTime = Math.min(audio.currentTime + 30, audio.duration);
+    }
+  });
+
+  btnPrev.addEventListener('click', skipToPreviousChapter);
+  btnNext.addEventListener('click', skipToNextChapter);
+
+  function skipToPreviousChapter() {
+    if (chapters.length === 0) return;
+    const now = audio.currentTime;
+    const idx = findChapterIndex(now);
+    const currentStart = chapters[idx].startSec;
+
+    const targetIdx = (now - currentStart > 3 || idx === 0) ? idx : idx - 1;
+    audio.currentTime = chapters[targetIdx].startSec;
+    updateActiveChapter();
+  }
+
+  function skipToNextChapter() {
+    if (chapters.length === 0) return;
+    const idx = findChapterIndex(audio.currentTime);
+    if (idx + 1 < chapters.length) {
+      audio.currentTime = chapters[idx + 1].startSec;
+      updateActiveChapter();
+    }
+  }
+
+  audio.addEventListener('loadedmetadata', () => {
+    seekBar.max = audio.duration || 0;
+    totalTimeEl.textContent = formatTime(audio.duration || 0);
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if (!seekBar.matches(':active')) {
+      seekBar.value = audio.currentTime;
+    }
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+    updateActiveChapter();
+  });
+
+  seekBar.addEventListener('input', () => {
+    currentTimeEl.textContent = formatTime(Number(seekBar.value));
+  });
+
+  seekBar.addEventListener('change', () => {
+    audio.currentTime = Number(seekBar.value);
+    updateActiveChapter();
+  });
+
+  function findChapterIndex(sec) {
+    for (let i = chapters.length - 1; i >= 0; i--) {
+      if (chapters[i].startSec <= sec + 0.1) return i;
+    }
+    return 0;
+  }
+
+  function renderChapters() {
+    chaptersList.innerHTML = '';
+    chapters.forEach((ch, idx) => {
+      const item = document.createElement('div');
+      item.className = 'chapter-item';
+      item.dataset.index = idx;
+
+      item.innerHTML = `
+        <div class="chapter-info">
+          <div class="chapter-title">${escapeHtml(ch.title)}</div>
+          <div class="chapter-time">${formatTime(ch.startSec)}</div>
+        </div>
+        <div class="playing-badge">▶</div>
+      `;
+
+      item.addEventListener('click', () => {
+        audio.currentTime = ch.startSec;
+        if (audio.paused) audio.play();
+        updateActiveChapter();
+      });
+
+      chaptersList.appendChild(item);
+    });
+  }
+
+  function updateActiveChapter() {
+    if (chapters.length === 0) return;
+    const idx = findChapterIndex(audio.currentTime);
+    if (idx === activeChapterIndex) return;
+
+    activeChapterIndex = idx;
+    const ch = chapters[idx];
+    currentTitle.textContent = ch.title;
+
+    const nodes = chaptersList.querySelectorAll('.chapter-item');
+    nodes.forEach((node, i) => {
+      if (i === idx) {
+        node.classList.add('active');
+        node.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        node.classList.remove('active');
+      }
+    });
+
+    updateMediaSessionMetadata(ch.title, idx);
+  }
+
+  // --- Интеграция с экраном блокировки и Bluetooth (Media Session API) ---
+  function setupMediaSession(fallbackTitle) {
+    if (!('mediaSession' in navigator)) return;
+    navigator.mediaSession.setActionHandler('play', () => audio.play());
+    navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+    navigator.mediaSession.setActionHandler('previoustrack', skipToPreviousChapter);
+    navigator.mediaSession.setActionHandler('nexttrack', skipToNextChapter);
+    navigator.mediaSession.setActionHandler('seekforward', () => {
+      audio.currentTime = Math.min(audio.currentTime + 30, audio.duration || audio.currentTime);
+    });
+
+    if (chapters.length === 0) {
+      updateMediaSessionMetadata(fallbackTitle, -1);
+    }
+  }
+
+  function updateMediaSessionMetadata(title, idx) {
+    if (!('mediaSession' in navigator)) return;
+    const artwork = coverDataUrl ? [{ src: coverDataUrl, sizes: '450x450', type: 'image/jpeg' }] : [];
+    const releaseTitle = activeReleaseIndex >= 0 ? RELEASES[activeReleaseIndex].title : 'M4A Chapter Player';
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: title,
+      artist: idx >= 0 ? `Глава ${idx + 1} из ${chapters.length} • ${releaseTitle}` : releaseTitle,
+      artwork
+    });
+  }
+
+  // --- Бинарный парсер атомов MP4/M4A (covr, chpl, QuickTime text track) ---
+  function parseM4a(arrayBuffer) {
+    const view = new DataView(arrayBuffer);
+    const totalLen = arrayBuffer.byteLength;
+    const decoderUtf8 = new TextDecoder('utf-8');
+    const decoderLatin = new TextDecoder('latin1');
+
+    function readType(offset) {
+      return decoderLatin.decode(new Uint8Array(arrayBuffer, offset, 4));
+    }
+
+    function findAtoms(start, end, target) {
+      const found = [];
+      let offset = start;
+      while (offset + 8 <= end) {
+        let size = view.getUint32(offset);
+        const type = readType(offset + 4);
+        let headerSize = 8;
+
+        if (size === 1) {
+          size = Number(view.getBigUint64(offset + 8));
+          headerSize = 16;
+        } else if (size === 0) {
+          size = end - offset;
+        }
+
+        if (size < headerSize || offset + size > end) break;
+        if (type === target) {
+          found.push({ start: offset + headerSize, end: offset + size });
+        }
+        offset += size;
+      }
+      return found;
+    }
+
+    const moov = findAtoms(0, totalLen, 'moov')[0];
+    if (!moov) return { coverUrl: null, chapters: [] };
+
+    // 1. Поиск обложки (/moov/udta/meta/ilst/covr/data)
+    let coverUrl = null;
+    const udta = findAtoms(moov.start, moov.end, 'udta')[0];
+    if (udta) {
+      const meta = findAtoms(udta.start, udta.end, 'meta')[0];
+      if (meta && meta.start + 4 < meta.end) {
+        const ilst = findAtoms(meta.start + 4, meta.end, 'ilst')[0];
+        if (ilst) {
+          const covr = findAtoms(ilst.start, ilst.end, 'covr')[0];
+          if (covr) {
+            const dataAtom = findAtoms(covr.start, covr.end, 'data')[0];
+            if (dataAtom && dataAtom.start + 8 < dataAtom.end) {
+              const imgBytes = new Uint8Array(arrayBuffer, dataAtom.start + 8, dataAtom.end - (dataAtom.start + 8));
+              const blob = new Blob([imgBytes], { type: 'image/jpeg' });
+              coverUrl = URL.createObjectURL(blob);
+            }
+          }
+        }
+      }
+
+      // 2. Поиск Nero Chapters (/moov/udta/chpl)
+      const chpl = findAtoms(udta.start, udta.end, 'chpl')[0];
+      if (chpl && chpl.start + 9 <= chpl.end) {
+        const version = view.getUint8(chpl.start);
+        let pos = chpl.start + 4;
+        let count = 0;
+        if (version === 1) {
+          count = view.getUint8(pos);
+          pos += 1;
+        } else {
+          pos += 4;
+          count = view.getUint8(pos);
+          pos += 1;
+        }
+
+        const chplChapters = [];
+        for (let i = 0; i < count; i++) {
+          if (pos + 9 > chpl.end) break;
+          const time100Ns = Number(view.getBigUint64(pos));
+          pos += 8;
+          const titleLen = view.getUint8(pos);
+          pos += 1;
+          if (pos + titleLen > chpl.end) break;
+          const title = decoderUtf8.decode(new Uint8Array(arrayBuffer, pos, titleLen)).trim();
+          pos += titleLen;
+          chplChapters.push({
+            startSec: time100Ns / 10_000_000,
+            title: title || `Глава ${i + 1}`
+          });
+        }
+        if (chplChapters.length > 0) {
+          return { coverUrl, chapters: chplChapters };
+        }
+      }
+    }
+
+    // 3. Поиск QuickTime Text Track (FFmpeg / mp4chaps)
+    const tracks = findAtoms(moov.start, moov.end, 'trak');
+    for (const trak of tracks) {
+      const mdia = findAtoms(trak.start, trak.end, 'mdia')[0];
+      if (!mdia) continue;
+      const hdlr = findAtoms(mdia.start, mdia.end, 'hdlr')[0];
+      if (!hdlr || hdlr.start + 12 > hdlr.end) continue;
+
+      const subType = readType(hdlr.start + 8);
+      if (subType !== 'text' && subType !== 'sbtl') continue;
+
+      const mdhd = findAtoms(mdia.start, mdia.end, 'mdhd')[0];
+      if (!mdhd) continue;
+      const mdhdVer = view.getUint8(mdhd.start);
+      const timescale = view.getUint32(mdhd.start + (mdhdVer === 1 ? 20 : 12));
+      if (!timescale) continue;
+
+      const minf = findAtoms(mdia.start, mdia.end, 'minf')[0];
+      const stbl = minf ? findAtoms(minf.start, minf.end, 'stbl')[0] : null;
+      if (!stbl) continue;
+
+      // stts (длительности)
+      const stts = findAtoms(stbl.start, stbl.end, 'stts')[0];
+      const durations = [];
+      if (stts) {
+        const entryCount = view.getUint32(stts.start + 4);
+        let p = stts.start + 8;
+        for (let i = 0; i < entryCount; i++) {
+          const sampleCount = view.getUint32(p);
+          const sampleDelta = view.getUint32(p + 4);
+          p += 8;
+          for (let s = 0; s < sampleCount; s++) durations.push(sampleDelta);
+        }
+      }
+
+      // stsz (размеры сэмплов)
+      const stsz = findAtoms(stbl.start, stbl.end, 'stsz')[0];
+      const sizes = [];
+      if (stsz) {
+        const uniform = view.getUint32(stsz.start + 4);
+        const count = view.getUint32(stsz.start + 8);
+        if (uniform !== 0) {
+          for (let i = 0; i < count; i++) sizes.push(uniform);
+        } else {
+          let p = stsz.start + 12;
+          for (let i = 0; i < count; i++) {
+            sizes.push(view.getUint32(p));
+            p += 4;
+          }
+        }
+      }
+
+      // stco / co64 (смещения чанков)
+      const chunkOffsets = [];
+      const stco = findAtoms(stbl.start, stbl.end, 'stco')[0];
+      if (stco) {
+        const count = view.getUint32(stco.start + 4);
+        let p = stco.start + 8;
+        for (let i = 0; i < count; i++) {
+          chunkOffsets.push(view.getUint32(p));
+          p += 4;
+        }
+      } else {
+        const co64 = findAtoms(stbl.start, stbl.end, 'co64')[0];
+        if (co64) {
+          const count = view.getUint32(co64.start + 4);
+          let p = co64.start + 8;
+          for (let i = 0; i < count; i++) {
+            chunkOffsets.push(Number(view.getBigUint64(p)));
+            p += 8;
+          }
+        }
+      }
+
+      // stsc (сэмплов в чанке)
+      const stscEntries = [];
+      const stsc = findAtoms(stbl.start, stbl.end, 'stsc')[0];
+      if (stsc) {
+        const count = view.getUint32(stsc.start + 4);
+        let p = stsc.start + 8;
+        for (let i = 0; i < count; i++) {
+          stscEntries.push({
+            firstChunk: view.getUint32(p),
+            samplesPerChunk: view.getUint32(p + 4)
+          });
+          p += 12;
+        }
+      }
+
+      const sampleOffsets = [];
+      let sIdx = 0;
+      for (let c = 0; c < chunkOffsets.length; c++) {
+        const chunkNum = c + 1;
+        let spc = 1;
+        for (const entry of stscEntries) {
+          if (entry.firstChunk <= chunkNum) spc = entry.samplesPerChunk;
+        }
+        let off = chunkOffsets[c];
+        for (let s = 0; s < spc && sIdx < sizes.length; s++) {
+          sampleOffsets.push(off);
+          off += sizes[sIdx];
+          sIdx++;
+        }
+      }
+
+      const qtChapters = [];
+      let ticks = 0;
+      const limit = Math.min(durations.length, sizes.length, sampleOffsets.length);
+      for (let i = 0; i < limit; i++) {
+        const startSec = ticks / timescale;
+        const off = sampleOffsets[i];
+        const sz = sizes[i];
+        if (sz >= 2 && off + sz <= totalLen) {
+          const textLen = view.getUint16(off);
+          if (textLen > 0 && off + 2 + textLen <= totalLen) {
+            const title = decoderUtf8.decode(new Uint8Array(arrayBuffer, off + 2, textLen)).trim();
+            qtChapters.push({ startSec, title: title || `Глава ${i + 1}` });
+          }
+        }
+        ticks += durations[i];
+      }
+
+      if (qtChapters.length > 0) {
+        return { coverUrl, chapters: qtChapters };
+      }
+    }
+
+    return { coverUrl, chapters: [] };
+  }
+
+  function formatTime(sec) {
+    const s = Math.floor(sec);
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  // Инициализация списка релизов при открытии страницы
+  renderReleases();
+</script>
+</body>
+</html>
