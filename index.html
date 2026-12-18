@@ -45,7 +45,6 @@
       text-transform: uppercase;
     }
 
-    /* Список релизов */
     .releases-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -97,7 +96,6 @@
       color: var(--text-muted);
     }
 
-    /* Обложка 450x450px */
     .artwork-wrap {
       width: 450px;
       height: 450px;
@@ -284,7 +282,7 @@
   <div class="section-label">ТРЕКЛИСТ / ГЛАВЫ</div>
   <div class="chapters-list" id="chaptersList"></div>
 
-  <audio id="audio" crossorigin="anonymous"></audio>
+  <audio id="audio" preload="metadata"></audio>
 </div>
 
 <script>
@@ -310,7 +308,7 @@
       url: "audio/asot_1297.m4a",
       fallbackCover: ""
     },
-    {
+     {
       title: "A State of Trance 1297",
       subtitle: "Armin van Buuren • M4A Chapters",
       url: "audio/asot_1297.m4a",
@@ -337,7 +335,6 @@
   let activeReleaseIndex = -1;
   let coverDataUrl = null;
 
-  // Отрисовка карточек релизов
   function renderReleases() {
     releasesGrid.innerHTML = '';
     RELEASES.forEach((rel, idx) => {
@@ -354,6 +351,14 @@
     });
   }
 
+  function blobToDataUrl(blob) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.readAsDataURL(blob);
+    });
+  }
+
   async function loadRelease(index) {
     const release = RELEASES[index];
     if (!release) return;
@@ -362,10 +367,6 @@
     document.querySelectorAll('.release-card').forEach((card, i) => {
       card.classList.toggle('active', i === index);
     });
-
-    if (coverDataUrl && coverDataUrl.startsWith('blob:')) {
-      URL.revokeObjectURL(coverDataUrl);
-    }
 
     chapters = [];
     activeChapterIndex = -1;
@@ -383,9 +384,9 @@
       const response = await fetch(release.url);
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const buffer = await response.arrayBuffer();
-      const parsed = parseM4a(buffer);
+      const parsed = await parseM4a(buffer);
 
-      const finalCover = parsed.coverUrl || release.fallbackCover || null;
+      const finalCover = parsed.coverDataUrl || release.fallbackCover || null;
       if (finalCover) {
         coverDataUrl = finalCover;
         artworkImg.src = finalCover;
@@ -440,8 +441,19 @@
     else audio.pause();
   });
 
-  audio.addEventListener('play', updatePlayButton);
-  audio.addEventListener('pause', updatePlayButton);
+  audio.addEventListener('play', () => {
+    updatePlayButton();
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.playbackState = 'playing';
+    }
+  });
+
+  audio.addEventListener('pause', () => {
+    updatePlayButton();
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.playbackState = 'paused';
+    }
+  });
 
   function updatePlayButton() {
     btnPlay.textContent = audio.paused ? '▶ Играть' : '⏸ Пауза';
@@ -552,7 +564,6 @@
     updateMediaSessionMetadata(ch.title, idx);
   }
 
-  // --- Интеграция с экраном блокировки и Bluetooth (Media Session API) ---
   function setupMediaSession(fallbackTitle) {
     if (!('mediaSession' in navigator)) return;
     navigator.mediaSession.setActionHandler('play', () => audio.play());
@@ -562,9 +573,14 @@
     navigator.mediaSession.setActionHandler('seekforward', () => {
       audio.currentTime = Math.min(audio.currentTime + 30, audio.duration || audio.currentTime);
     });
+    navigator.mediaSession.setActionHandler('seekbackward', () => {
+      audio.currentTime = Math.max(audio.currentTime - 15, 0);
+    });
 
     if (chapters.length === 0) {
       updateMediaSessionMetadata(fallbackTitle, -1);
+    } else {
+      updateMediaSessionMetadata(chapters[0].title, 0);
     }
   }
 
@@ -579,8 +595,7 @@
     });
   }
 
-  // --- Бинарный парсер атомов MP4/M4A (covr, chpl, QuickTime text track) ---
-  function parseM4a(arrayBuffer) {
+  async function parseM4a(arrayBuffer) {
     const view = new DataView(arrayBuffer);
     const totalLen = arrayBuffer.byteLength;
     const decoderUtf8 = new TextDecoder('utf-8');
@@ -615,29 +630,37 @@
     }
 
     const moov = findAtoms(0, totalLen, 'moov')[0];
-    if (!moov) return { coverUrl: null, chapters: [] };
+    if (!moov) return { coverDataUrl: null, chapters: [] };
 
-    // 1. Поиск обложки (/moov/udta/meta/ilst/covr/data)
-    let coverUrl = null;
+    let coverDataUrl = null;
     const udta = findAtoms(moov.start, moov.end, 'udta')[0];
-    if (udta) {
-      const meta = findAtoms(udta.start, udta.end, 'meta')[0];
-      if (meta && meta.start + 4 < meta.end) {
-        const ilst = findAtoms(meta.start + 4, meta.end, 'ilst')[0];
-        if (ilst) {
-          const covr = findAtoms(ilst.start, ilst.end, 'covr')[0];
-          if (covr) {
-            const dataAtom = findAtoms(covr.start, covr.end, 'data')[0];
-            if (dataAtom && dataAtom.start + 8 < dataAtom.end) {
-              const imgBytes = new Uint8Array(arrayBuffer, dataAtom.start + 8, dataAtom.end - (dataAtom.start + 8));
-              const blob = new Blob([imgBytes], { type: 'image/jpeg' });
-              coverUrl = URL.createObjectURL(blob);
-            }
-          }
-        }
-      }
+    const metaCandidates = [
+      ...findAtoms(moov.start, moov.end, 'meta'),
+      ...(udta ? findAtoms(udta.start, udta.end, 'meta') : [])
+    ];
 
-      // 2. Поиск Nero Chapters (/moov/udta/chpl)
+    for (const meta of metaCandidates) {
+      if (meta.start + 4 >= meta.end) continue;
+      const ilstDirect = findAtoms(meta.start, meta.end, 'ilst')[0];
+      const ilstFullBox = findAtoms(meta.start + 4, meta.end, 'ilst')[0];
+      const ilst = ilstDirect || ilstFullBox;
+      if (!ilst) continue;
+
+      const covr = findAtoms(ilst.start, ilst.end, 'covr')[0];
+      if (!covr) continue;
+
+      const dataAtom = findAtoms(covr.start, covr.end, 'data')[0];
+      if (dataAtom && dataAtom.start + 8 < dataAtom.end) {
+        const typeFlag = view.getUint32(dataAtom.start);
+        const mime = typeFlag === 14 ? 'image/png' : 'image/jpeg';
+        const imgBytes = new Uint8Array(arrayBuffer, dataAtom.start + 8, dataAtom.end - (dataAtom.start + 8));
+        const blob = new Blob([imgBytes], { type: mime });
+        coverDataUrl = await blobToDataUrl(blob);
+        break;
+      }
+    }
+
+    if (udta) {
       const chpl = findAtoms(udta.start, udta.end, 'chpl')[0];
       if (chpl && chpl.start + 9 <= chpl.end) {
         const version = view.getUint8(chpl.start);
@@ -668,12 +691,11 @@
           });
         }
         if (chplChapters.length > 0) {
-          return { coverUrl, chapters: chplChapters };
+          return { coverDataUrl, chapters: chplChapters };
         }
       }
     }
 
-    // 3. Поиск QuickTime Text Track (FFmpeg / mp4chaps)
     const tracks = findAtoms(moov.start, moov.end, 'trak');
     for (const trak of tracks) {
       const mdia = findAtoms(trak.start, trak.end, 'mdia')[0];
@@ -694,7 +716,6 @@
       const stbl = minf ? findAtoms(minf.start, minf.end, 'stbl')[0] : null;
       if (!stbl) continue;
 
-      // stts (длительности)
       const stts = findAtoms(stbl.start, stbl.end, 'stts')[0];
       const durations = [];
       if (stts) {
@@ -708,7 +729,6 @@
         }
       }
 
-      // stsz (размеры сэмплов)
       const stsz = findAtoms(stbl.start, stbl.end, 'stsz')[0];
       const sizes = [];
       if (stsz) {
@@ -725,7 +745,6 @@
         }
       }
 
-      // stco / co64 (смещения чанков)
       const chunkOffsets = [];
       const stco = findAtoms(stbl.start, stbl.end, 'stco')[0];
       if (stco) {
@@ -747,7 +766,6 @@
         }
       }
 
-      // stsc (сэмплов в чанке)
       const stscEntries = [];
       const stsc = findAtoms(stbl.start, stbl.end, 'stsc')[0];
       if (stsc) {
@@ -796,11 +814,11 @@
       }
 
       if (qtChapters.length > 0) {
-        return { coverUrl, chapters: qtChapters };
+        return { coverDataUrl, chapters: qtChapters };
       }
     }
 
-    return { coverUrl, chapters: [] };
+    return { coverDataUrl, chapters: [] };
   }
 
   function formatTime(sec) {
@@ -818,7 +836,6 @@
     }[m]));
   }
 
-  // Инициализация списка релизов при открытии страницы
   renderReleases();
 </script>
 </body>
