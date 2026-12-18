@@ -45,7 +45,6 @@
       text-transform: uppercase;
     }
 
-    /* Список релизов */
     .releases-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -97,7 +96,6 @@
       color: var(--text-muted);
     }
 
-    /* Обложка 450x450px */
     .artwork-wrap {
       width: 450px;
       height: 450px;
@@ -216,22 +214,11 @@
       border-color: var(--accent);
     }
 
-    .chapter-thumb {
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: #0d1117;
-      border: 1px solid var(--border);
-    }
-
     .chapter-info {
       display: flex;
       flex-direction: column;
       gap: 4px;
       min-width: 0;
-      flex: 1;
     }
 
     .chapter-title {
@@ -295,7 +282,7 @@
   <div class="section-label">ТРЕКЛИСТ / ГЛАВЫ</div>
   <div class="chapters-list" id="chaptersList"></div>
 
-  <audio id="audio"></audio>
+  <audio id="audio" preload="metadata"></audio>
 </div>
 
 <script>
@@ -304,7 +291,7 @@
   // =========================================================================
   const RELEASES = [
     {
-      title: "Group Therapy",
+      title: "Group Therapy #707",
       subtitle: "2026-12-11 • M4A Chapters",
       url: "grouptherapy.m4a",
       fallbackCover: ""
@@ -346,8 +333,7 @@
   let chapters = [];
   let activeChapterIndex = -1;
   let activeReleaseIndex = -1;
-  let defaultCoverDataUrl = null;
-  let currentDisplayedCover = null;
+  let coverDataUrl = null;
 
   function renderReleases() {
     releasesGrid.innerHTML = '';
@@ -373,19 +359,6 @@
     });
   }
 
-  function setMainArtwork(src) {
-    currentDisplayedCover = src || null;
-    if (src) {
-      artworkImg.src = src;
-      artworkImg.style.display = 'block';
-      artworkPlaceholder.style.display = 'none';
-    } else {
-      artworkImg.removeAttribute('src');
-      artworkImg.style.display = 'none';
-      artworkPlaceholder.style.display = 'block';
-    }
-  }
-
   async function loadRelease(index) {
     const release = RELEASES[index];
     if (!release) return;
@@ -397,8 +370,7 @@
 
     chapters = [];
     activeChapterIndex = -1;
-    defaultCoverDataUrl = null;
-    setMainArtwork(null);
+    coverDataUrl = null;
     chaptersList.innerHTML = '';
     currentTitle.textContent = 'Загрузка релиза...';
     seekBar.value = 0;
@@ -414,14 +386,18 @@
       const buffer = await response.arrayBuffer();
       const parsed = await parseM4a(buffer);
 
-      defaultCoverDataUrl = parsed.coverDataUrl || release.fallbackCover || null;
+      const finalCover = parsed.coverDataUrl || release.fallbackCover || null;
+      if (finalCover) {
+        coverDataUrl = finalCover;
+        artworkImg.src = finalCover;
+        artworkImg.style.display = 'block';
+        artworkPlaceholder.style.display = 'none';
+      } else {
+        artworkImg.style.display = 'none';
+        artworkPlaceholder.style.display = 'block';
+      }
+
       chapters = parsed.chapters;
-
-      const initialCover = (chapters.length > 0 && chapters[0].artworkDataUrl)
-        ? chapters[0].artworkDataUrl
-        : defaultCoverDataUrl;
-      setMainArtwork(initialCover);
-
       renderChapters();
 
       if (chapters.length > 0) {
@@ -436,8 +412,15 @@
       setupMediaSession(release.title);
     } catch (err) {
       console.error('Ошибка загрузки файла:', err);
-      defaultCoverDataUrl = release.fallbackCover || null;
-      setMainArtwork(defaultCoverDataUrl);
+      if (release.fallbackCover) {
+        coverDataUrl = release.fallbackCover;
+        artworkImg.src = release.fallbackCover;
+        artworkImg.style.display = 'block';
+        artworkPlaceholder.style.display = 'none';
+      } else {
+        artworkImg.style.display = 'none';
+        artworkPlaceholder.style.display = 'block';
+      }
       currentTitle.textContent = release.title;
       enableControls();
       audio.play().catch(() => {});
@@ -541,13 +524,7 @@
       item.className = 'chapter-item';
       item.dataset.index = idx;
 
-      const thumbSrc = ch.artworkDataUrl || defaultCoverDataUrl;
-      const thumbHtml = thumbSrc
-        ? `<img class="chapter-thumb" src="${thumbSrc}" alt="" />`
-        : '';
-
       item.innerHTML = `
-        ${thumbHtml}
         <div class="chapter-info">
           <div class="chapter-title">${escapeHtml(ch.title)}</div>
           <div class="chapter-time">${formatTime(ch.startSec)}</div>
@@ -574,9 +551,6 @@
     const ch = chapters[idx];
     currentTitle.textContent = ch.title;
 
-    const chapterCover = ch.artworkDataUrl || defaultCoverDataUrl;
-    setMainArtwork(chapterCover);
-
     const nodes = chaptersList.querySelectorAll('.chapter-item');
     nodes.forEach((node, i) => {
       if (i === idx) {
@@ -587,10 +561,9 @@
       }
     });
 
-    updateMediaSessionMetadata(ch.title, idx, chapterCover);
+    updateMediaSessionMetadata(ch.title, idx);
   }
 
-  // --- Интеграция с экраном блокировки и Bluetooth (Media Session API) ---
   function setupMediaSession(fallbackTitle) {
     if (!('mediaSession' in navigator)) return;
     navigator.mediaSession.setActionHandler('play', () => audio.play());
@@ -600,19 +573,20 @@
     navigator.mediaSession.setActionHandler('seekforward', () => {
       audio.currentTime = Math.min(audio.currentTime + 30, audio.duration || audio.currentTime);
     });
-    navigator.mediaSession.playbackState = audio.paused ? 'paused' : 'playing';
+    navigator.mediaSession.setActionHandler('seekbackward', () => {
+      audio.currentTime = Math.max(audio.currentTime - 15, 0);
+    });
 
     if (chapters.length === 0) {
-      updateMediaSessionMetadata(fallbackTitle, -1, defaultCoverDataUrl);
+      updateMediaSessionMetadata(fallbackTitle, -1);
     } else {
-      const firstCover = chapters[0].artworkDataUrl || defaultCoverDataUrl;
-      updateMediaSessionMetadata(chapters[0].title, 0, firstCover);
+      updateMediaSessionMetadata(chapters[0].title, 0);
     }
   }
 
-  function updateMediaSessionMetadata(title, idx, coverSrc) {
+  function updateMediaSessionMetadata(title, idx) {
     if (!('mediaSession' in navigator)) return;
-    const artwork = coverSrc ? [{ src: coverSrc, sizes: '450x450', type: 'image/jpeg' }] : [];
+    const artwork = coverDataUrl ? [{ src: coverDataUrl, sizes: '450x450', type: 'image/jpeg' }] : [];
     const releaseTitle = activeReleaseIndex >= 0 ? RELEASES[activeReleaseIndex].title : 'M4A Chapter Player';
     navigator.mediaSession.metadata = new MediaMetadata({
       title: title,
@@ -621,7 +595,6 @@
     });
   }
 
-  // --- Бинарный парсер MP4/M4A (covr, chpl, QuickTime text track + видеодорожка обложек глав) ---
   async function parseM4a(arrayBuffer) {
     const view = new DataView(arrayBuffer);
     const totalLen = arrayBuffer.byteLength;
@@ -656,144 +629,9 @@
       return found;
     }
 
-    // Извлечение сэмплов (таймкод в сек + срез байт в mdat) для заданного trak
-    function extractTrackSamples(trak) {
-      const mdia = findAtoms(trak.start, trak.end, 'mdia')[0];
-      if (!mdia) return null;
-
-      const hdlr = findAtoms(mdia.start, mdia.end, 'hdlr')[0];
-      if (!hdlr || hdlr.start + 12 > hdlr.end) return null;
-      const subType = readType(hdlr.start + 8);
-
-      const mdhd = findAtoms(mdia.start, mdia.end, 'mdhd')[0];
-      if (!mdhd) return null;
-      const mdhdVer = view.getUint8(mdhd.start);
-      const timescale = view.getUint32(mdhd.start + (mdhdVer === 1 ? 20 : 12));
-      if (!timescale) return null;
-
-      const minf = findAtoms(mdia.start, mdia.end, 'minf')[0];
-      const stbl = minf ? findAtoms(minf.start, minf.end, 'stbl')[0] : null;
-      if (!stbl) return null;
-
-      // stts (длительности)
-      const stts = findAtoms(stbl.start, stbl.end, 'stts')[0];
-      const durations = [];
-      if (stts) {
-        const entryCount = view.getUint32(stts.start + 4);
-        let p = stts.start + 8;
-        for (let i = 0; i < entryCount; i++) {
-          if (p + 8 > stts.end) break;
-          const sampleCount = view.getUint32(p);
-          const sampleDelta = view.getUint32(p + 4);
-          p += 8;
-          for (let s = 0; s < sampleCount; s++) durations.push(sampleDelta);
-        }
-      }
-
-      // stsz (размеры сэмплов)
-      const stsz = findAtoms(stbl.start, stbl.end, 'stsz')[0];
-      const sizes = [];
-      if (stsz) {
-        const uniform = view.getUint32(stsz.start + 4);
-        const count = view.getUint32(stsz.start + 8);
-        if (uniform !== 0) {
-          for (let i = 0; i < count; i++) sizes.push(uniform);
-        } else {
-          let p = stsz.start + 12;
-          for (let i = 0; i < count; i++) {
-            if (p + 4 > stsz.end) break;
-            sizes.push(view.getUint32(p));
-            p += 4;
-          }
-        }
-      }
-
-      // stco / co64 (смещения чанков)
-      const chunkOffsets = [];
-      const stco = findAtoms(stbl.start, stbl.end, 'stco')[0];
-      if (stco) {
-        const count = view.getUint32(stco.start + 4);
-        let p = stco.start + 8;
-        for (let i = 0; i < count; i++) {
-          if (p + 4 > stco.end) break;
-          chunkOffsets.push(view.getUint32(p));
-          p += 4;
-        }
-      } else {
-        const co64 = findAtoms(stbl.start, stbl.end, 'co64')[0];
-        if (co64) {
-          const count = view.getUint32(co64.start + 4);
-          let p = co64.start + 8;
-          for (let i = 0; i < count; i++) {
-            if (p + 8 > co64.end) break;
-            chunkOffsets.push(Number(view.getBigUint64(p)));
-            p += 8;
-          }
-        }
-      }
-
-      // stsc (сэмплов в чанке)
-      const stscEntries = [];
-      const stsc = findAtoms(stbl.start, stbl.end, 'stsc')[0];
-      if (stsc) {
-        const count = view.getUint32(stsc.start + 4);
-        let p = stsc.start + 8;
-        for (let i = 0; i < count; i++) {
-          if (p + 12 > stsc.end) break;
-          stscEntries.push({
-            firstChunk: view.getUint32(p),
-            samplesPerChunk: view.getUint32(p + 4)
-          });
-          p += 12;
-        }
-      }
-
-      const sampleOffsets = [];
-      let sIdx = 0;
-      for (let c = 0; c < chunkOffsets.length; c++) {
-        const chunkNum = c + 1;
-        let spc = 1;
-        for (const entry of stscEntries) {
-          if (entry.firstChunk <= chunkNum) spc = entry.samplesPerChunk;
-        }
-        let off = chunkOffsets[c];
-        for (let s = 0; s < spc && sIdx < sizes.length; s++) {
-          sampleOffsets.push(off);
-          off += sizes[sIdx];
-          sIdx++;
-        }
-      }
-
-      const samples = [];
-      let ticks = 0;
-      const limit = Math.min(durations.length, sizes.length, sampleOffsets.length);
-      for (let i = 0; i < limit; i++) {
-        samples.push({
-          startSec: ticks / timescale,
-          offset: sampleOffsets[i],
-          size: sizes[i]
-        });
-        ticks += durations[i];
-      }
-
-      return { subType, samples };
-    }
-
-    // Определение MIME-типа картинки по сигнатуре байтов (JPEG или PNG)
-    function detectImageMime(bytes) {
-      if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
-        return 'image/png';
-      }
-      if (bytes.length >= 3 && bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF) {
-        return 'image/jpeg';
-      }
-      return null;
-    }
-
     const moov = findAtoms(0, totalLen, 'moov')[0];
     if (!moov) return { coverDataUrl: null, chapters: [] };
 
-    // 1. Поиск общей обложки в метаданных (/moov/meta/ilst/covr и /moov/udta/meta/ilst/covr)
     let coverDataUrl = null;
     const udta = findAtoms(moov.start, moov.end, 'udta')[0];
     const metaCandidates = [
@@ -822,47 +660,6 @@
       }
     }
 
-    // 2. Анализ всех дорожек (trak): собираем текстовые главы и кадры видеодорожки (mjpeg/png)
-    const tracks = findAtoms(moov.start, moov.end, 'trak');
-    let qtTextChapters = [];
-    const videoArtworks = []; // { startSec, dataUrl }
-
-    for (const trak of tracks) {
-      const parsedTrack = extractTrackSamples(trak);
-      if (!parsedTrack) continue;
-
-      if ((parsedTrack.subType === 'text' || parsedTrack.subType === 'sbtl') && qtTextChapters.length === 0) {
-        for (let i = 0; i < parsedTrack.samples.length; i++) {
-          const s = parsedTrack.samples[i];
-          if (s.size >= 2 && s.offset + s.size <= totalLen) {
-            const textLen = view.getUint16(s.offset);
-            if (textLen > 0 && s.offset + 2 + textLen <= totalLen) {
-              const title = decoderUtf8.decode(new Uint8Array(arrayBuffer, s.offset + 2, textLen)).trim();
-              qtTextChapters.push({
-                startSec: s.startSec,
-                title: title || `Глава ${i + 1}`,
-                artworkDataUrl: null
-              });
-            }
-          }
-        }
-      } else if (parsedTrack.subType === 'vide' && videoArtworks.length === 0) {
-        for (const s of parsedTrack.samples) {
-          if (s.size > 16 && s.offset + s.size <= totalLen) {
-            const bytes = new Uint8Array(arrayBuffer, s.offset, s.size);
-            const mime = detectImageMime(bytes);
-            if (mime) {
-              const blob = new Blob([bytes], { type: mime });
-              const dataUrl = await blobToDataUrl(blob);
-              videoArtworks.push({ startSec: s.startSec, dataUrl });
-            }
-          }
-        }
-      }
-    }
-
-    // 3. Поиск Nero Chapters (/moov/udta/chpl)
-    let chplChapters = [];
     if (udta) {
       const chpl = findAtoms(udta.start, udta.end, 'chpl')[0];
       if (chpl && chpl.start + 9 <= chpl.end) {
@@ -878,6 +675,7 @@
           pos += 1;
         }
 
+        const chplChapters = [];
         for (let i = 0; i < count; i++) {
           if (pos + 9 > chpl.end) break;
           const time100Ns = Number(view.getBigUint64(pos));
@@ -889,43 +687,138 @@
           pos += titleLen;
           chplChapters.push({
             startSec: time100Ns / 10_000_000,
-            title: title || `Глава ${i + 1}`,
-            artworkDataUrl: null
+            title: title || `Глава ${i + 1}`
           });
         }
+        if (chplChapters.length > 0) {
+          return { coverDataUrl, chapters: chplChapters };
+        }
       }
     }
 
-    const finalChapters = chplChapters.length > 0 ? chplChapters : qtTextChapters;
+    const tracks = findAtoms(moov.start, moov.end, 'trak');
+    for (const trak of tracks) {
+      const mdia = findAtoms(trak.start, trak.end, 'mdia')[0];
+      if (!mdia) continue;
+      const hdlr = findAtoms(mdia.start, mdia.end, 'hdlr')[0];
+      if (!hdlr || hdlr.start + 12 > hdlr.end) continue;
 
-    // 4. Сопоставляем каждой главе её обложку из видеодорожки (по таймкоду или по индексу)
-    if (finalChapters.length > 0 && videoArtworks.length > 0) {
-      for (let i = 0; i < finalChapters.length; i++) {
-        const ch = finalChapters[i];
-        let matchedArt = null;
+      const subType = readType(hdlr.start + 8);
+      if (subType !== 'text' && subType !== 'sbtl') continue;
 
-        // Ищем последний кадр видеодорожки, стартовавший не позже начала главы (+1.5 сек допуска)
-        for (let v = videoArtworks.length - 1; v >= 0; v--) {
-          if (videoArtworks[v].startSec <= ch.startSec + 1.5) {
-            matchedArt = videoArtworks[v].dataUrl;
-            break;
+      const mdhd = findAtoms(mdia.start, mdia.end, 'mdhd')[0];
+      if (!mdhd) continue;
+      const mdhdVer = view.getUint8(mdhd.start);
+      const timescale = view.getUint32(mdhd.start + (mdhdVer === 1 ? 20 : 12));
+      if (!timescale) continue;
+
+      const minf = findAtoms(mdia.start, mdia.end, 'minf')[0];
+      const stbl = minf ? findAtoms(minf.start, minf.end, 'stbl')[0] : null;
+      if (!stbl) continue;
+
+      const stts = findAtoms(stbl.start, stbl.end, 'stts')[0];
+      const durations = [];
+      if (stts) {
+        const entryCount = view.getUint32(stts.start + 4);
+        let p = stts.start + 8;
+        for (let i = 0; i < entryCount; i++) {
+          const sampleCount = view.getUint32(p);
+          const sampleDelta = view.getUint32(p + 4);
+          p += 8;
+          for (let s = 0; s < sampleCount; s++) durations.push(sampleDelta);
+        }
+      }
+
+      const stsz = findAtoms(stbl.start, stbl.end, 'stsz')[0];
+      const sizes = [];
+      if (stsz) {
+        const uniform = view.getUint32(stsz.start + 4);
+        const count = view.getUint32(stsz.start + 8);
+        if (uniform !== 0) {
+          for (let i = 0; i < count; i++) sizes.push(uniform);
+        } else {
+          let p = stsz.start + 12;
+          for (let i = 0; i < count; i++) {
+            sizes.push(view.getUint32(p));
+            p += 4;
           }
         }
-
-        // Если таймкоды не совпали, но количество кадров совпадает с числом глав — берём по индексу
-        if (!matchedArt && videoArtworks.length === finalChapters.length) {
-          matchedArt = videoArtworks[i].dataUrl;
-        }
-
-        ch.artworkDataUrl = matchedArt || coverDataUrl;
       }
 
-      if (!coverDataUrl) {
-        coverDataUrl = videoArtworks[0].dataUrl;
+      const chunkOffsets = [];
+      const stco = findAtoms(stbl.start, stbl.end, 'stco')[0];
+      if (stco) {
+        const count = view.getUint32(stco.start + 4);
+        let p = stco.start + 8;
+        for (let i = 0; i < count; i++) {
+          chunkOffsets.push(view.getUint32(p));
+          p += 4;
+        }
+      } else {
+        const co64 = findAtoms(stbl.start, stbl.end, 'co64')[0];
+        if (co64) {
+          const count = view.getUint32(co64.start + 4);
+          let p = co64.start + 8;
+          for (let i = 0; i < count; i++) {
+            chunkOffsets.push(Number(view.getBigUint64(p)));
+            p += 8;
+          }
+        }
+      }
+
+      const stscEntries = [];
+      const stsc = findAtoms(stbl.start, stbl.end, 'stsc')[0];
+      if (stsc) {
+        const count = view.getUint32(stsc.start + 4);
+        let p = stsc.start + 8;
+        for (let i = 0; i < count; i++) {
+          stscEntries.push({
+            firstChunk: view.getUint32(p),
+            samplesPerChunk: view.getUint32(p + 4)
+          });
+          p += 12;
+        }
+      }
+
+      const sampleOffsets = [];
+      let sIdx = 0;
+      for (let c = 0; c < chunkOffsets.length; c++) {
+        const chunkNum = c + 1;
+        let spc = 1;
+        for (const entry of stscEntries) {
+          if (entry.firstChunk <= chunkNum) spc = entry.samplesPerChunk;
+        }
+        let off = chunkOffsets[c];
+        for (let s = 0; s < spc && sIdx < sizes.length; s++) {
+          sampleOffsets.push(off);
+          off += sizes[sIdx];
+          sIdx++;
+        }
+      }
+
+      const qtChapters = [];
+      let ticks = 0;
+      const limit = Math.min(durations.length, sizes.length, sampleOffsets.length);
+      for (let i = 0; i < limit; i++) {
+        const startSec = ticks / timescale;
+        const off = sampleOffsets[i];
+        const sz = sizes[i];
+        if (sz >= 2 && off + sz <= totalLen) {
+          const textLen = view.getUint16(off);
+          if (textLen > 0 && off + 2 + textLen <= totalLen) {
+            const title = decoderUtf8.decode(new Uint8Array(arrayBuffer, off + 2, textLen)).trim();
+            qtChapters.push({ startSec, title: title || `Глава ${i + 1}` });
+          }
+        }
+        ticks += durations[i];
+      }
+
+      if (qtChapters.length > 0) {
+        return { coverDataUrl, chapters: qtChapters };
       }
     }
 
-    return { coverDataUrl, chapters: finalChapters };
+    return { coverDataUrl, chapters: [] };
   }
 
   function formatTime(sec) {
